@@ -205,4 +205,4 @@ MAIN MENU
 
 ## License
 
-Not yet decided. Add a `LICENSE` file (for example MIT or GPLv3) before publishing.
+GNU General Public License v3.0
