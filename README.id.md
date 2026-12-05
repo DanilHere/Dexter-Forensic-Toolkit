@@ -205,4 +205,4 @@ MAIN MENU
 
 ## Lisensi
 
-Belum ditentukan. Tambahkan file `LICENSE` (misalnya MIT atau GPLv3) sebelum dipublikasikan.
+GNU General Public License v3.0
