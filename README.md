@@ -1,4 +1,4 @@
-# Dexter Forensik Kit
+# Dexter Forensic Kit
 
 **English** | [Bahasa Indonesia](README.id.md)
 
