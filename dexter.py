@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 # Name : Dexter Forensik kit
 # Type : Forensik kit with interfaces made by python, small, fast and easy running with sleuth-kit
 # Depedency : Sleuth kit and python
