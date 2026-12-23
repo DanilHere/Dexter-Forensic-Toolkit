@@ -10,6 +10,8 @@ A terminal-based digital forensics toolkit written in Python. Dexter wraps **The
 
 ---
 
+[Official Website](https://danilhere.github.io/Dexter-Forensic-Toolkit/)
+
 ## Features
 
 ### Disk Forensic (Sleuth Kit)
