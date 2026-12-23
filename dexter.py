@@ -84,7 +84,7 @@ def list_files():
 
 
 def ask_disk():
-    path = input("\ndisk or image name: ").strip()
+    path = input("\n[+] disk or image name: ").strip()
     if not os.path.isfile(path):
         print("\033[31m[!] File not found!\033[0m")
         return None
@@ -92,14 +92,14 @@ def ask_disk():
 
 
 def ask_offset():
-    offset = input("\nOffset point (example '2048', empty = 0): ").strip() or "0"
+    offset = input("\n[+] Offset point (example '2048', empty = 0): ").strip() or "0"
     if not offset.isdigit():
         print("\033[31m[!] Offset must be a number!\033[0m")
         return None
     return offset
 
 
-def ask_inode(prompt="inumber please : "):
+def ask_inode(prompt="[+] inumber please : "):
     inum = input(prompt).strip()
     # inode can look like "123" or "123-128-1" (NTFS)
     if not re.fullmatch(r"\d+(-\d+)*", inum):
@@ -188,7 +188,7 @@ def menu_kedua():
             run_tool(["fls", "-o", offset, disk])
 
             # Keep exploring sub directories until the user says no
-            while ask_yes_no("\ndo u want explore sub directory?"):
+            while ask_yes_no("\n[?] do u want explore sub directory?"):
                 inum = ask_inode()
                 if inum is None:
                     continue
@@ -201,7 +201,7 @@ def menu_kedua():
             if not res:
                 continue
             disk, offset = res
-            inum = ask_inode("\nInum Number : ")
+            inum = ask_inode("\n[?] Inum Number : ")
             if inum is None:
                 continue
 
