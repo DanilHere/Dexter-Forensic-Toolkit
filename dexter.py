@@ -165,10 +165,10 @@ def menu_kedua():
         print("13. BLKLS     (extract unallocated space to a file)")
         print("14. Go Back")
 
-        pilihan = input("\n\033[32mUSER > \033[0m").strip()
+        choice = input("\n\033[32mUSER > \033[0m").strip()
 
         # 1 - MMLS
-        if pilihan == "1":
+        if choice == "1":
             list_files()
             disk = ask_disk()
             if not disk:
@@ -178,7 +178,7 @@ def menu_kedua():
             divider()
 
         # 2 - FLS
-        elif pilihan == "2":
+        elif choice == "2":
             print("FLS")
             res = pick_disk_offset()
             if not res:
@@ -195,7 +195,7 @@ def menu_kedua():
                 run_tool(["fls", "-o", offset, disk, inum])
 
         # 3 - ICAT
-        elif pilihan == "3":
+        elif choice == "3":
             print("ICAT")
             res = pick_disk_offset()
             if not res:
@@ -211,7 +211,7 @@ def menu_kedua():
                 print(f"\033[32m[+] Saved to {out}\033[0m")
 
         # 4 - FSSTAT
-        elif pilihan == "4":
+        elif choice == "4":
             res = pick_disk_offset()
             if not res:
                 continue
@@ -221,7 +221,7 @@ def menu_kedua():
             divider()
 
         # 5 - ISTAT
-        elif pilihan == "5":
+        elif choice == "5":
             res = pick_disk_offset()
             if not res:
                 continue
@@ -234,7 +234,7 @@ def menu_kedua():
             divider()
 
         # 6 - FFIND (inode -> name)
-        elif pilihan == "6":
+        elif choice == "6":
             res = pick_disk_offset()
             if not res:
                 continue
@@ -247,7 +247,7 @@ def menu_kedua():
             divider()
 
         # 7 - IFIND (path -> inode)
-        elif pilihan == "7":
+        elif choice == "7":
             res = pick_disk_offset()
             if not res:
                 continue
@@ -261,7 +261,7 @@ def menu_kedua():
             divider()
 
         # 8 - DELETED FILES
-        elif pilihan == "8":
+        elif choice == "8":
             res = pick_disk_offset()
             if not res:
                 continue
@@ -273,7 +273,7 @@ def menu_kedua():
                 print(f"\033[32m[+] Saved to {out}\033[0m")
 
         # 9 - RECOVER
-        elif pilihan == "9":
+        elif choice == "9":
             res = pick_disk_offset()
             if not res:
                 continue
@@ -290,7 +290,7 @@ def menu_kedua():
             print(f"\033[32m[+] Check folder: {outdir}\033[0m")
 
         # 10 - TIMELINE
-        elif pilihan == "10":
+        elif choice == "10":
             res = pick_disk_offset()
             if not res:
                 continue
@@ -312,7 +312,7 @@ def menu_kedua():
                 print(f"\033[32m[+] Timeline saved to {csv_out} (bodyfile: {body})\033[0m")
 
         # 11 - IMG_STAT
-        elif pilihan == "11":
+        elif choice == "11":
             list_files()
             disk = ask_disk()
             if not disk:
@@ -322,7 +322,7 @@ def menu_kedua():
             divider()
 
         # 12 - JLS
-        elif pilihan == "12":
+        elif choice == "12":
             res = pick_disk_offset()
             if not res:
                 continue
@@ -332,7 +332,7 @@ def menu_kedua():
             divider()
 
         # 13 - BLKLS (unallocated space)
-        elif pilihan == "13":
+        elif choice == "13":
             res = pick_disk_offset()
             if not res:
                 continue
@@ -343,7 +343,7 @@ def menu_kedua():
                 print("    Tip: run File Analysis > File carving on this file to find deleted files.")
 
         # 14 - BACK
-        elif pilihan == "14":
+        elif choice == "14":
             break
 
         else:
@@ -360,9 +360,9 @@ def menu_binwalk():
         print("2. Extract embedded files")
         print("3. Go Back")
 
-        pilihan = input("\n\033[32mUSER > \033[0m").strip()
+        choice = input("\n\033[32mUSER > \033[0m").strip()
 
-        if pilihan == "1":
+        if choice == "1":
             list_files()
             target = ask_disk()
             if not target:
@@ -371,7 +371,7 @@ def menu_binwalk():
             run_tool(["binwalk", target])
             divider()
 
-        elif pilihan == "2":
+        elif choice == "2":
             list_files()
             target = ask_disk()
             if not target:
@@ -381,7 +381,7 @@ def menu_binwalk():
             run_tool(["binwalk", "-e", "-C", outdir, target])
             print(f"\033[32m[+] Check folder: {outdir}\033[0m")
 
-        elif pilihan == "3":
+        elif choice == "3":
             break
 
         else:
@@ -614,23 +614,23 @@ def menu_file_analysis():
         print("7. Hash set lookup (hfind, e.g. NSRL known files)")
         print("8. Go Back")
 
-        pilihan = input("\n\033[32mUSER > \033[0m").strip()
+        choice = input("\n\033[32mUSER > \033[0m").strip()
 
-        if pilihan == "1":
+        if choice == "1":
             hash_file()
-        elif pilihan == "2":
+        elif choice == "2":
             file_type_check()
-        elif pilihan == "3":
+        elif choice == "3":
             extract_strings()
-        elif pilihan == "4":
+        elif choice == "4":
             hexdump()
-        elif pilihan == "5":
+        elif choice == "5":
             show_exif()
-        elif pilihan == "6":
+        elif choice == "6":
             carve_files()
-        elif pilihan == "7":
+        elif choice == "7":
             hashset_lookup()
-        elif pilihan == "8":
+        elif choice == "8":
             break
         else:
             print("Not Valid!")
@@ -654,9 +654,9 @@ def hashset_lookup():
         print("2. Look up a hash value")
         print("3. Look up the hash of a file")
         print("4. Back")
-        pilihan = input("\n\033[32mUSER > \033[0m").strip()
+        choice = input("\n\033[32mUSER > \033[0m").strip()
 
-        if pilihan == "1":
+        if choice == "1":
             list_files()
             db = ask_disk()
             if not db:
@@ -667,7 +667,7 @@ def hashset_lookup():
                 continue
             run_tool(["hfind", "-i", dbtype, db])
 
-        elif pilihan == "2":
+        elif choice == "2":
             list_files()
             db = ask_disk()
             if not db:
@@ -680,7 +680,7 @@ def hashset_lookup():
             run_tool(["hfind", db, value])
             divider()
 
-        elif pilihan == "3":
+        elif choice == "3":
             list_files()
             db = ask_disk()
             if not db:
@@ -702,7 +702,7 @@ def hashset_lookup():
             run_tool(["hfind", db, value])
             divider()
 
-        elif pilihan == "4":
+        elif choice == "4":
             break
         else:
             print("Not Valid!")
@@ -752,11 +752,11 @@ def menu_memory():
         print(f"{custom_no}. Custom plugin (with extra arguments)")
         print(f"{back_no}. Go Back")
 
-        pilihan = input("\n\033[32mUSER > \033[0m").strip()
-        if not pilihan.isdigit():
+        choice = input("\n\033[32mUSER > \033[0m").strip()
+        if not choice.isdigit():
             print("Not Valid!")
             continue
-        n = int(pilihan)
+        n = int(choice)
         if n == back_no:
             break
         if not (1 <= n <= custom_no):
@@ -875,33 +875,33 @@ def main_menu():
         print("6. Create Report (HTML)")
         print("7. Quit")
 
-        pilihan = input("\n\033[32mUSER > \033[0m").strip()
+        choice = input("\n\033[32mUSER > \033[0m").strip()
 
-        if pilihan == "1":
+        if choice == "1":
             print("\n\033[31mYOUR FILE IS...\033[0m")
             list_files()
 
-        elif pilihan == "2":
+        elif choice == "2":
             menu_kedua()
 
-        elif pilihan == "3":
+        elif choice == "3":
             menu_binwalk()
 
-        elif pilihan == "4":
+        elif choice == "4":
             menu_file_analysis()
 
-        elif pilihan == "5":
+        elif choice == "5":
             menu_memory()
 
-        elif pilihan == "6":
+        elif choice == "6":
             make_report()
 
-        elif pilihan == "7":
+        elif choice == "7":
             print("Goodbye......")
             break
 
         else:
-            print("Pilihan tidak valid!")
+            print("Not Valid!")
 
 
 if __name__ == "__main__":
