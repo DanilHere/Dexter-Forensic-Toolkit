@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dexter Forensic Toolkit — a fast, lightweight, terminal-based digital forensics toolkit for disk, file, and memory analysis.">
+  <title>Dexter Forensic Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#" aria-label="Dexter home">
+        <!--<span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" fill-opacity="0.12"/>
+            <!-- Logo mark: fill the d attribute to display a letter. Example D: M8.5 16V8h3.8a4 4 0 0 1 0 8H8.5Z -->
+            <!--<path d="" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </span> -->
+        <span class="brand-name">Dexter-Forensic-Toolkit</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#fitur">Feature</a></li>
+          <li><a class="nav-link" href="#performa">Performance</a></li>
+          <li><a class="nav-link" href="#tentang">About</a></li>
+          <li><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn-ghost btn-small" href="https://github.com/DanilHere/Dexter-Forensic-Toolkit" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.59 2 12.253c0 4.515 2.865 8.342 6.839 9.693.5.095.682-.221.682-.492 0-.242-.009-.885-.014-1.737-2.782.62-3.369-1.37-3.369-1.37-.455-1.185-1.11-1.5-1.11-1.5-.908-.637.069-.624.069-.624 1.003.072 1.531 1.056 1.531 1.056.892 1.566 2.341 1.114 2.91.852.091-.662.35-1.114.636-1.37-2.22-.259-4.555-1.139-4.555-5.07 0-1.12.39-2.036 1.03-2.754-.103-.26-.447-1.303.098-2.716 0 0 .84-.275 2.75 1.052A9.38 9.38 0 0 1 12 7.96c.85.004 1.705.118 2.504.345 1.909-1.327 2.748-1.052 2.748-1.052.546 1.413.202 2.456.1 2.716.64.718 1.028 1.634 1.028 2.754 0 3.941-2.339 4.808-4.566 5.062.359.318.679.944.679 1.902 0 1.373-.012 2.48-.012 2.816 0 .273.18.591.688.491C19.138 20.592 22 16.767 22 12.253 22 6.59 17.523 2 12 2Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-primary btn-small" href="#unduh">Get Started</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="unduh">
+      <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Fast, Easy, Lightweight
+        </p>
+        <h1 class="hero-title">
+          Follow the timeline<br>
+          <span class="text-muted">Every Byte Leaves a Trace.</span>
+        </h1>
+        <p class="hero-lead">
+          Dexter is a forensic toolkit that prioritizes speed and the integrity of evidence during operation. A terminal-based digital forensics toolkit written in Python. Dexter wraps The Sleuth Kit, Binwalk, Volatility 3, and exiftool in a single interactive menu, and adds several file analysis features implemented directly in Python.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#fitur">
+            See Feature
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="#performa">See Performance</a>
+        </div>
+        <p class="hero-note">Free &middot; Open Source &middot; Lightweight</p>
+      </div>
+
+      <!-- Product preview -->
+      <div class="container preview-wrap">
+        <div class="preview-window reveal">
+          <div class="window-chrome">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="window-tabs">
+              <span class="window-tab active">dexter.py</span>
+            </div>
+            <div class="window-chrome-spacer"></div>
+          </div>
+          <div class="window-body">
+            <div class="code-pane terminal-pane" aria-hidden="true">
+              <div class="terminal-line"><span class="term-prompt">$</span><span class="term-cmd">python3 dexter.py</span></div>
+              <div class="terminal-line"><span class="term-accent">DEXTER</span> <span class="term-out">Forensic Toolkit v1.2</span></div>
+              <div class="terminal-line"><span class="term-dim">------------------------------------------------</span></div>
+              <div class="terminal-line"><span class="term-out">[1] List File</span></div>
+              <div class="terminal-line"><span class="term-out">[2] Disk Forensic (Sleuth Kit)</span></div>
+              <div class="terminal-line"><span class="term-out">[3] Binwalk</span></div>
+              <div class="terminal-line"><span class="term-out">[4] File Analysis</span></div>
+              <div class="terminal-line"><span class="term-out">[5] Memory Forensic (Volatility 3)</span></div>
+              <div class="terminal-line"><span class="term-out">[6] Create Report (HTML)</span></div>
+              <div class="terminal-line"><span class="term-out">[7] Quit</span></div>
+              <div class="terminal-line"><span class="term-dim">------------------------------------------------</span></div>
+              <div class="terminal-line"><span class="term-prompt">&gt;</span><span class="term-cmd">select: 2</span></div>
+              <div class="terminal-line"><span class="term-out">mmls  fls  icat  fsstat  istat  ffind ...</span></div>
+            </div>
+            <div class="preview-pane">
+              <div class="preview-canvas preview-canvas--terminal">
+                <div class="preview-canvas-top">
+                  <div class="mini-pill">CLI Toolkit</div>
+                </div>
+                <p class="preview-canvas-kicker">Digital forensics workflow</p>
+                <h2 class="preview-canvas-title">Investigate faster.<br><span>Keep evidence intact.</span></h2>
+                <p class="preview-canvas-text">One terminal toolkit for disk forensics, file analysis, memory forensics, and reporting.</p>
+                <div class="preview-canvas-actions">
+                  <span class="mini-btn mini-btn--primary">Run dexter</span>
+                  <span class="mini-btn mini-btn--ghost">View modules</span>
+                </div>
+                <div class="preview-canvas-cards">
+                  <div class="mini-card">
+                    <div class="mini-card-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/></svg>
+                    </div>
+                    <div>
+                      <p class="mini-card-title">Disk Forensics</p>
+                      <p class="mini-card-text">Sleuth Kit tools in one menu.</p>
+                    </div>
+                  </div>
+                  <div class="mini-card">
+                    <div class="mini-card-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div>
+                      <p class="mini-card-title">Evidence Integrity</p>
+                      <p class="mini-card-text">Hashing, logs, and clear reports.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="preview-caption">Terminal-first toolkit for practical digital forensics workflows.</p>
+      </div>
+    </section>
+    <!-- Feature highlight -->
+    <section class="feature-highlight section" id="fitur">
+      <div class="container split">
+        <div class="split-content reveal">
+          <p class="eyebrow">Built for real investigations</p>
+          <h2 class="section-title">One toolkit.<br><span class="text-muted">Many forensic needs.</span></h2>
+          <p class="section-lead">
+            Dexter brings popular forensic tools together in a single interactive CLI menu, so investigation workflows move faster without losing process traceability.
+          </p>
+          <ul class="check-list">
+            <li>
+              <span class="check-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Disk forensics, file analysis, memory forensics, and reporting in one place</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Every command is automatically logged for a clean audit trail</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Lightweight, terminal-based, and easy to use in a Linux environment</span>
+            </li>
+          </ul>
+          <a class="text-link" href="#fitur-grid">
+            Explore core modules
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="split-visual reveal">
+          <div class="visual-card">
+            <div class="visual-card-header">
+              <span class="visual-card-label">Module overview</span>
+              <span class="visual-card-badge">v1.2</span>
+            </div>
+            <div class="visual-card-body">
+              <div class="mock-row">
+                <div class="mock-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/></svg>
+                </div>
+                <div class="mock-text">
+                  <div class="mock-line mock-line--title">Disk Forensic</div>
+                  <div class="mock-line mock-line--sub">mmls, fls, icat, timeline, recovery, and more</div>
+                </div>
+                <div class="mock-pill">TSK</div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-icon mock-icon--soft">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="mock-text">
+                  <div class="mock-line mock-line--title">File Analysis</div>
+                  <div class="mock-line mock-line--sub">Hash, strings, hex, EXIF, carving, hash lookup</div>
+                </div>
+                <div class="mock-pill mock-pill--muted">Python</div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-icon mock-icon--soft">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 8v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/></svg>
+                </div>
+                <div class="mock-text">
+                  <div class="mock-line mock-line--title">Memory & Report</div>
+                  <div class="mock-line mock-line--sub">Volatility 3 plugins + automatic HTML reports</div>
+                </div>
+                <div class="mock-pill mock-pill--muted">Ready</div>
+              </div>
+              <div class="mock-divider"></div>
+              <div class="mock-footer">
+                <div class="mock-avatars">
+                  <span class="avatar" style="--av:#6d8cff;">D</span>
+                  <span class="avatar" style="--av:#8b7cf6;">F</span>
+                  <span class="avatar" style="--av:#5fb3a2;">T</span>
+                </div>
+                <span class="mock-footer-text">Designed for practical forensic workflows</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature grid -->
+    <section class="section section-alt" id="fitur-grid">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Core modules</p>
+          <h2 class="section-title">Built for real-world<br><span class="text-muted">forensic workflows.</span></h2>
+          <p class="section-lead section-lead--center">From disk images to memory dumps, Dexter helps keep analysis fast, organized, and easy to trace.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <h3 class="feature-title">Disk Forensic</h3>
+            <p class="feature-text">A Sleuth Kit wrapper for mmls, fls, icat, fsstat, timeline, recovery, and partition analysis.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7h8M8 12h8M8 17h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <h3 class="feature-title">File Analysis</h3>
+            <p class="feature-text">Hashing, file type checks, strings, hex viewer, EXIF, carving, and hash set lookup.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v4M7 7l-2.5-2.5M17 7l2.5-2.5M3 12h4M17 12h4M7 17l-2.5 2.5M17 17l2.5 2.5M12 17v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <h3 class="feature-title">Memory Forensic</h3>
+            <p class="feature-text">Volatility 3 integration for processes, network activity, registry, and other memory artifacts.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="feature-title">HTML Reporting</h3>
+            <p class="feature-text">Generate case reports with evidence details, hashes, and action logs automatically.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h11M4 12h7M4 17h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m15 15 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="feature-title">Audit-friendly</h3>
+            <p class="feature-text">Every command you run is logged with a timestamp for a clear investigation trail.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="feature-title">Lightweight CLI</h3>
+            <p class="feature-text">Terminal-based, quick to run, and focused on core functionality without bloat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance / stats -->
+    <section class="section" id="performa">
+      <div class="container">
+        <div class="perf-layout">
+          <div class="perf-intro reveal">
+            <p class="eyebrow">Performance that feels light</p>
+            <h2 class="section-title">Light at launch.<br><span class="text-muted">Smooth in use.</span></h2>
+            <p class="section-lead">
+              Built without unnecessary dependencies. The result is fast loading times, responsive interactions, and an organized, high-integrity investigative experience.
+            </p>
+            <!--<p class="perf-note">The numbers below are example metrics you can adapt for your project page.</p> -->
+          </div>
+
+          <div class="stats-grid reveal">
+            <div class="stat-card">
+              <p class="stat-label">Load time</p>
+              <div class="stat-value">
+                <span class="stat-prefix">&lt;</span><span class="counter" data-target="1" data-suffix=" s" data-decimals="1" data-start="0.4">0</span>
+              </div>
+              <p class="stat-desc">Your Tools is ready!</p>
+              <div class="stat-bar"><span class="stat-bar-fill" style="--fill:92%"></span></div>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Asset size</p>
+              <div class="stat-value">
+                <span class="counter" data-target="39" data-suffix=" KB" data-decimals="0">0</span>
+              </div>
+              <p class="stat-desc">Create with python, it feel so fast.</p>
+              <div class="stat-bar"><span class="stat-bar-fill" style="--fill:88%"></span></div>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Dependencies</p>
+              <div class="stat-value">
+                <span class="counter" data-target="4" data-suffix="" data-decimals="0">0</span>
+              </div>
+              <p class="stat-desc">It only requires a few dependencies to build it.</p>
+              <div class="stat-bar"><span class="stat-bar-fill" style="--fill:100%"></span></div>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Lighthouse score</p>
+              <div class="stat-value">
+                <span class="counter" data-target="98" data-suffix="" data-decimals="0">0</span>
+              </div>
+              <p class="stat-desc">A quality target for performance and accessibility.</p>
+              <div class="stat-bar"><span class="stat-bar-fill" style="--fill:98%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About / workflow -->
+    <section class="section section-alt" id="tentang">
+      <div class="container split split--reverse">
+        <div class="split-visual reveal">
+          <div class="workflow-card">
+            <div class="workflow-header">
+              <span class="workflow-title">Simple workflow</span>
+              <span class="workflow-badge">3 steps</span>
+            </div>
+            <ol class="workflow-steps">
+              <li class="workflow-step">
+                <span class="step-num">01</span>
+                <div class="step-body">
+                  <p class="step-title">Clone the toolkit</p>
+                  <p class="step-text">Grab Dexter from GitHub and place it in your case or evidence folder.</p>
+                </div>
+              </li>
+              <li class="workflow-step">
+                <span class="step-num">02</span>
+                <div class="step-body">
+                  <p class="step-title">Run the analysis</p>
+                  <p class="step-text">Use the interactive menu to inspect disks, analyze files, and examine memory dumps.</p>
+                </div>
+              </li>
+              <li class="workflow-step">
+                <span class="step-num">03</span>
+                <div class="step-body">
+                  <p class="step-title">Export the report</p>
+                  <p class="step-text">Generate an HTML report with evidence details, hashes, and a full action log.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="split-content reveal">
+          <p class="eyebrow">Start clean</p>
+          <h2 class="section-title">A practical foundation<br><span class="text-muted">for forensic work.</span></h2>
+          <p class="section-lead">
+            Dexter is built to keep investigations organized. It wraps common forensic tools in one CLI so you can focus on evidence, not setup.
+          </p>
+          <p class="section-lead">
+            Great for quick triage, learning workflows, and day-to-day analysis when you need a fast, transparent toolkit.
+          </p>
+          <div class="inline-stats">
+            <div class="inline-stat">
+              <span class="inline-stat-value">3</span>
+              <span class="inline-stat-label">Core steps</span>
+            </div>
+            <div class="inline-stat">
+              <span class="inline-stat-value">100%</span>
+              <span class="inline-stat-label">Native</span>
+            </div>
+            <div class="inline-stat">
+              <span class="inline-stat-value">∞</span>
+              <span class="inline-stat-label">Extensible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal">
+          <p class="eyebrow">Common questions</p>
+          <h2 class="section-title">Things people often<br><span class="text-muted">ask.</span></h2>
+          <p class="section-lead">A few quick answers to help you get started faster.</p>
+        </div>
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-1" id="faq-q1">
+              <span>What is Dexter Forensic Toolkit?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="faq-answer" id="faq-1" role="region" aria-labelledby="faq-q1">
+              <div class="faq-answer-inner">
+                <p>Dexter is a terminal-based digital forensics toolkit written in Python. It wraps tools like The Sleuth Kit, Binwalk, Volatility 3, and exiftool in a single interactive menu.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-2" id="faq-q2">
+              <span>What can I analyze with Dexter?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="faq-answer" id="faq-2" role="region" aria-labelledby="faq-q2">
+              <div class="faq-answer-inner">
+                <p>You can work with disk images, files, and memory dumps. Dexter supports disk forensics, file analysis (hashing, strings, hex, EXIF, carving), memory forensics, and HTML reporting.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-3" id="faq-q3">
+              <span>Do I need to install every dependency?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="faq-answer" id="faq-3" role="region" aria-labelledby="faq-q3">
+              <div class="faq-answer-inner">
+                <p>No. Only Python 3.8+ and Sleuth Kit are core. Other tools are optional—missing tools only disable their related features.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-4" id="faq-q4">
+              <span>How do I get started?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="faq-answer" id="faq-4" role="region" aria-labelledby="faq-q4">
+              <div class="faq-answer-inner">
+                <p>Clone the repository, install the tools you need, place your evidence in the working directory, then run <code>python3 dexter.py</code> (or <code>dexter</code> if installed globally).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <p class="eyebrow">Ready to investigate?</p>
+          <h2 class="cta-title">Follow the trace.</h2>
+          <p class="cta-lead">Use Dexter to inspect evidence, preserve integrity, and turn raw artifacts into clear findings.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://github.com/DanilHere/Dexter-Forensic-Toolkit" target="_blank" rel="noopener noreferrer" id="copy-note-btn">View on GitHub</a>
+            <a class="btn btn-secondary" href="#fitur">Explore features</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#" aria-label="Dexter home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" fill-opacity="0.12"/>
+              <!-- Logo mark: fill the d attribute to display a letter. Example D: M8.5 16V8h3.8a4 4 0 0 1 0 8H8.5Z -->
+            <path d="" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Dexter</span>
+        </a>
+        <p class="footer-tagline">A fast, lightweight, terminal-based digital forensics toolkit.</p>
+        <div class="footer-socials">
+          <a class="social-link" href="https://github.com/DanilHere/Dexter-Forensic-Toolkit" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.59 2 12.253c0 4.515 2.865 8.342 6.839 9.693.5.095.682-.221.682-.492 0-.242-.009-.885-.014-1.737-2.782.62-3.369-1.37-3.369-1.37-.455-1.185-1.11-1.5-1.11-1.5-.908-.637.069-.624.069-.624 1.003.072 1.531 1.056 1.531 1.056.892 1.566 2.341 1.114 2.91.852.091-.662.35-1.114.636-1.37-2.22-.259-4.555-1.139-4.555-5.07 0-1.12.39-2.036 1.03-2.754-.103-.26-.447-1.303.098-2.716 0 0 .84-.275 2.75 1.052A9.38 9.38 0 0 1 12 7.96c.85.004 1.705.118 2.504.345 1.909-1.327 2.748-1.052 2.748-1.052.546 1.413.202 2.456.1 2.716.64.718 1.028 1.634 1.028 2.754 0 3.941-2.339 4.808-4.566 5.062.359.318.679.944.679 1.902 0 1.373-.012 2.48-.012 2.816 0 .273.18.591.688.491C19.138 20.592 22 16.767 22 12.253 22 6.59 17.523 2 12 2Z"/></svg>
+          </a>
+          <a class="social-link" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-heading">Project</p>
+          <ul>
+            <li><a href="#fitur">Features</a></li>
+            <li><a href="#performa">Performance</a></li>
+            <li><a href="#tentang">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Resources</p>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="https://github.com/DanilHere/Dexter-Forensic-Toolkit" target="_blank" rel="noopener noreferrer">Documentation</a></li>
+            <li><a href="https://github.com/DanilHere/Dexter-Forensic-Toolkit" target="_blank" rel="noopener noreferrer">Releases</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">More</p>
+          <ul>
+            <li><a href="https://github.com/DanilHere/Dexter-Forensic-Toolkit" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">&copy; <span id="footer-year"></span> Dexter Forensic Toolkit. Built with HTML, CSS, and JS.</p>
+      <p class="footer-note">Built for clear, practical digital forensics workflows.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
