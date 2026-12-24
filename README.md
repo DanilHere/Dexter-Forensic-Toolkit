@@ -1,8 +1,8 @@
-# Dexter Forensic Kit
+# Dexter Forensic Toolkit — Python Digital Forensics CLI
 
 **English** | [Bahasa Indonesia](README.id.md)
 
-A terminal-based digital forensics toolkit written in Python. Dexter wraps **The Sleuth Kit**, **Binwalk**, **Volatility 3**, and **exiftool** in a single interactive menu, and adds several file analysis features implemented directly in Python.
+Dexter Forensic Toolkit is an open-source, Python-based digital forensics CLI for Linux. It brings **The Sleuth Kit (TSK)**, **Binwalk**, **Volatility 3**, and **ExifTool** into one interactive terminal menu, with built-in file analysis, disk image examination, deleted-file recovery, memory forensics, hash verification, file carving, audit logging, and HTML case reporting. Use it as a lightweight digital forensics and computer forensics toolkit for authorized investigations and forensic learning.
 
 - **Version:** 1.2
 - **Type:** Interactive CLI (numbered menus)
