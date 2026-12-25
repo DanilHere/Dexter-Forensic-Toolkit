@@ -83,7 +83,7 @@ def list_files():
     print("\033[36m=\033[0m" * 70)
 
 
-def ask_disk():
+def ask_file():
     path = input("\n[+] disk or image name: ").strip()
     if not os.path.isfile(path):
         print("\033[31m[!] File not found!\033[0m")
@@ -131,7 +131,7 @@ def ask_yes_no(prompt):
 def pick_disk_offset():
     """Common flow: list files, ask image + offset. Returns (disk, offset) or None."""
     list_files()
-    disk = ask_disk()
+    disk = ask_file()
     if not disk:
         return None
     offset = ask_offset()
@@ -170,7 +170,7 @@ def menu_kedua():
         # 1 - MMLS
         if choice == "1":
             list_files()
-            disk = ask_disk()
+            disk = ask_file()
             if not disk:
                 continue
             divider()
@@ -314,7 +314,7 @@ def menu_kedua():
         # 11 - IMG_STAT
         elif choice == "11":
             list_files()
-            disk = ask_disk()
+            disk = ask_file()
             if not disk:
                 continue
             divider()
@@ -364,7 +364,7 @@ def menu_binwalk():
 
         if choice == "1":
             list_files()
-            target = ask_disk()
+            target = ask_file()
             if not target:
                 continue
             divider()
@@ -373,7 +373,7 @@ def menu_binwalk():
 
         elif choice == "2":
             list_files()
-            target = ask_disk()
+            target = ask_file()
             if not target:
                 continue
             outdir = input("\nOutput directory (empty = binwalk_out): ").strip() or "binwalk_out"
@@ -421,7 +421,7 @@ def detect_type(path):
 
 def file_type_check():
     list_files()
-    path = ask_disk()
+    path = ask_file()
     if not path:
         return
     name, exts = detect_type(path)
@@ -438,7 +438,7 @@ def file_type_check():
 
 def hash_file():
     list_files()
-    path = ask_disk()
+    path = ask_file()
     if not path:
         return
     md5, sha1, sha256 = hashlib.md5(), hashlib.sha1(), hashlib.sha256()
@@ -468,7 +468,7 @@ def hash_file():
 
 def extract_strings():
     list_files()
-    path = ask_disk()
+    path = ask_file()
     if not path:
         return
     min_len = ask_int("\nMinimum string length", 6)
@@ -520,7 +520,7 @@ def extract_strings():
 
 def hexdump():
     list_files()
-    path = ask_disk()
+    path = ask_file()
     if not path:
         return
     start = ask_int("\nStart offset (bytes)", 0)
@@ -544,7 +544,7 @@ def hexdump():
 
 def show_exif():
     list_files()
-    path = ask_disk()
+    path = ask_file()
     if not path:
         return
     divider()
@@ -565,7 +565,7 @@ CARVE_TYPES = [
 def carve_files():
     """Simple header/footer signature carving (works on raw images, unallocated dumps, etc.)."""
     list_files()
-    path = ask_disk()
+    path = ask_file()
     if not path:
         return
     outdir = input("\nOutput directory (empty = carved): ").strip() or "carved"
@@ -658,7 +658,7 @@ def hashset_lookup():
 
         if choice == "1":
             list_files()
-            db = ask_disk()
+            db = ask_file()
             if not db:
                 continue
             dbtype = input("Database type (nsrl-md5, nsrl-sha1, md5sum, encase, hk): ").strip().lower()
@@ -669,7 +669,7 @@ def hashset_lookup():
 
         elif choice == "2":
             list_files()
-            db = ask_disk()
+            db = ask_file()
             if not db:
                 continue
             value = input("Hash (MD5 or SHA1): ").strip()
@@ -682,10 +682,10 @@ def hashset_lookup():
 
         elif choice == "3":
             list_files()
-            db = ask_disk()
+            db = ask_file()
             if not db:
                 continue
-            target = ask_disk()
+            target = ask_file()
             if not target:
                 continue
             algo = input("Hash type used by the database (md5/sha1, empty = md5): ").strip().upper() or "MD5"
@@ -764,7 +764,7 @@ def menu_memory():
             continue
 
         list_files()
-        dump = ask_disk()
+        dump = ask_file()
         if not dump:
             continue
 
