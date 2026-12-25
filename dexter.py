@@ -30,7 +30,8 @@ print("\033[0;31m▀▀▀▀▀▀▀▀▀▀▀▀▀\033[0;90m▀▀\033[0;3
 
 
 print("\n" +  "\033[37m=========================================== FORENSIK TOOL KIT ================================================\033[0m")
-
+print("\n" + "github : https://github.com/DanilHere/Dexter-Forensic-Toolkit")
+print("website : https://danilhere.github.io/Dexter-Forensic-Toolkit/")
 
 # HELPERS
 import hashlib
@@ -84,7 +85,7 @@ def list_files():
 
 
 def ask_file():
-    path = input("\n[+] disk or image name: ").strip()
+    path = input("\n[+] File or Disk name: ").strip()
     if not os.path.isfile(path):
         print("\033[31m[!] File not found!\033[0m")
         return None
@@ -145,7 +146,7 @@ def divider(color="33"):
 
 
 # DISK FORENSIC MENU
-def menu_kedua():
+def menu_disk():
     while True:
         print("\n====================")
         print("    DISK FORENSIC    ")
@@ -882,7 +883,7 @@ def main_menu():
             list_files()
 
         elif choice == "2":
-            menu_kedua()
+            menu_disk()
 
         elif choice == "3":
             menu_binwalk()
