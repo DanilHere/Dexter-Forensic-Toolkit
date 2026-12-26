@@ -91,12 +91,28 @@ def list_files():
 
 
 def ask_file():
-    path = input("\n[+] File or Disk name: ").strip()
-    if not os.path.isfile(path):
+    path = input("\n[+] Disk image / evidence file name: ").strip()
+
+    if not path:
+        print("\033[31m[!] Path is empty!\033[0m")
+        return None
+
+    if not os.path.exists(path):
         print("\033[31m[!] File not found!\033[0m")
         return None
-    return path
 
+    if os.path.isdir(path):
+        print("\033[31m[!] That is a directory, not a file / disk image file!\033[0m")
+        return None
+
+    if not os.path.isfile(path):
+        print(
+            "\033[31m[!] Use a disk image/copy file, "
+            "do not analyze a raw device directly!\033[0m"
+        )
+        return None
+
+    return path
 
 def ask_offset():
     offset = input("\n[+] Offset point (example '2048', empty = 0): ").strip() or "0"
