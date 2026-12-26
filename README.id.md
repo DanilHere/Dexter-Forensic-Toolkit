@@ -309,6 +309,7 @@ MENU UTAMA
 
 | Versi | Perubahan |
 |-------|-----------|
+| 1.2.1 | perbaikan bug dan perubahan pada pertanyaan yang ambigu |
 | 1.2 | Memory Forensic (Volatility 3), laporan HTML, JLS, BLKLS, hash set lookup (hfind) |
 | 1.1 | FSSTAT, ISTAT, FFIND, IFIND, DELETED, RECOVER, TIMELINE, IMG_STAT; menu Binwalk; menu File Analysis (hash, tipe file, strings, hex, EXIF, carving); log aksi |
 | 1.0 | MMLS, FLS, ICAT |
