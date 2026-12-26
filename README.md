@@ -313,6 +313,7 @@ MAIN MENU
 
 | Version | Changes |
 |---------|---------|
+| 1.2.1 | fix bug and ambigu question |
 | 1.2 | Memory Forensic (Volatility 3), HTML report, JLS, BLKLS, hash set lookup (hfind) |
 | 1.1 | FSSTAT, ISTAT, FFIND, IFIND, DELETED, RECOVER, TIMELINE, IMG_STAT; Binwalk menu; File Analysis menu (hash, file type, strings, hex, EXIF, carving); action log |
 | 1.0 | MMLS, FLS, ICAT |
