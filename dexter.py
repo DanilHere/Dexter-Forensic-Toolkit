@@ -2,7 +2,7 @@
 
 # Name : Dexter Forensik kit
 # Type : Forensik kit with interfaces made by python, small, fast and easy running with sleuth-kit
-# Depedency : Sleuth kit and python
+# Dependency : Sleuth kit and python
 # Version : 1.2
 
 # IMPORT LIBRARY
@@ -55,6 +55,12 @@ def log_action(text):
 
 def run_tool(cmd, output_file=None):
     """Run a command WITHOUT a shell (no command injection). Returns True on success."""
+    if output_file:
+        out_abs = os.path.realpath(output_file)
+        for arg in cmd:
+            if os.path.isfile(arg) and os.path.realpath(arg) == out_abs:
+                print(f"\033[31m[!] Output file must be different from input file: {arg}\033[0m")
+                return False
     log_action("RUN: " + " ".join(cmd) + (f" > {output_file}" if output_file else ""))
     try:
         if output_file:
@@ -77,7 +83,7 @@ def run_tool(cmd, output_file=None):
 
 def list_files():
     print("\033[36m=\033[0m" * 70)
-    print("File in this directory")
+    print("Files in this directory")
     print(os.getcwd())
     for name in sorted(os.listdir(".")):
         print(name)
@@ -94,7 +100,7 @@ def ask_file():
 
 def ask_offset():
     offset = input("\n[+] Offset point (example '2048', empty = 0): ").strip() or "0"
-    if not offset.isdigit():
+    if not re.fullmatch(r"[0-9]+", offset):
         print("\033[31m[!] Offset must be a number!\033[0m")
         return None
     return offset
@@ -103,7 +109,7 @@ def ask_offset():
 def ask_inode(prompt="[+] inumber please : "):
     inum = input(prompt).strip()
     # inode can look like "123" or "123-128-1" (NTFS)
-    if not re.fullmatch(r"\d+(-\d+)*", inum):
+    if not re.fullmatch(r"[0-9]+(-[0-9]+)*", inum):
         print("\033[31m[!] Invalid inode number!\033[0m")
         return None
     return inum
@@ -113,7 +119,7 @@ def ask_int(prompt, default):
     value = input(f"{prompt} (empty = {default}): ").strip()
     if not value:
         return default
-    if not value.isdigit():
+    if not re.fullmatch(r"[0-9]+", value):
         print("\033[31m[!] Must be a number!\033[0m")
         return None
     return int(value)
@@ -189,7 +195,7 @@ def menu_disk():
             run_tool(["fls", "-o", offset, disk])
 
             # Keep exploring sub directories until the user says no
-            while ask_yes_no("\n[?] do u want explore sub directory?"):
+            while ask_yes_no("\n[?] Do you want to explore a subdirectory?"):
                 inum = ask_inode()
                 if inum is None:
                     continue
@@ -207,8 +213,7 @@ def menu_disk():
                 continue
 
             out = input("\nSave output to file (empty = print to terminal): ").strip()
-            run_tool(["icat", "-o", offset, disk, inum], output_file=out or None)
-            if out:
+            if run_tool(["icat", "-o", offset, disk, inum], output_file=out or None) and out:
                 print(f"\033[32m[+] Saved to {out}\033[0m")
 
         # 4 - FSSTAT
@@ -269,8 +274,7 @@ def menu_disk():
             disk, offset = res
             out = input("\nSave output to file (empty = print to terminal): ").strip()
             # -r recursive, -d deleted only, -p full path
-            run_tool(["fls", "-r", "-d", "-p", "-o", offset, disk], output_file=out or None)
-            if out:
+            if run_tool(["fls", "-r", "-d", "-p", "-o", offset, disk], output_file=out or None) and out:
                 print(f"\033[32m[+] Saved to {out}\033[0m")
 
         # 9 - RECOVER
@@ -287,8 +291,8 @@ def menu_disk():
             cmd = ["tsk_recover", "-o", offset]
             if ask_yes_no("Recover ALL files (not only deleted/unallocated)?"):
                 cmd += ["-e"]
-            run_tool(cmd + [disk, outdir])
-            print(f"\033[32m[+] Check folder: {outdir}\033[0m")
+            if run_tool(cmd + [disk, outdir]):
+                print(f"\033[32m[+] Check folder: {outdir}\033[0m")
 
         # 10 - TIMELINE
         elif choice == "10":
@@ -304,7 +308,7 @@ def menu_disk():
             date_range = input("Date range (example 2024-01-01..2024-02-01, empty = all): ").strip()
             cmd = ["mactime", "-b", body, "-d", "-z", "UTC"]
             if date_range:
-                if not re.fullmatch(r"[\d\-]+(\.\.[\d\-]+)?", date_range):
+                if not re.fullmatch(r"[0-9-]+(\.\.[0-9-]+)?", date_range):
                     print("\033[31m[!] Invalid date range!\033[0m")
                     continue
                 cmd.append(date_range)
@@ -378,9 +382,12 @@ def menu_binwalk():
             if not target:
                 continue
             outdir = input("\nOutput directory (empty = binwalk_out): ").strip() or "binwalk_out"
+            if os.path.exists(outdir) and not os.path.isdir(outdir):
+                print("\033[31m[!] That path is a file, not a directory!\033[0m")
+                continue
             os.makedirs(outdir, exist_ok=True)
-            run_tool(["binwalk", "-e", "-C", outdir, target])
-            print(f"\033[32m[+] Check folder: {outdir}\033[0m")
+            if run_tool(["binwalk", "-e", "-C", outdir, target]):
+                print(f"\033[32m[+] Check folder: {outdir}\033[0m")
 
         elif choice == "3":
             break
@@ -425,11 +432,16 @@ def file_type_check():
     path = ask_file()
     if not path:
         return
-    name, exts = detect_type(path)
+    try:
+        name, exts = detect_type(path)
+        size = os.path.getsize(path)
+    except OSError as e:
+        print(f"\033[31m[!] Cannot read file: {e}\033[0m")
+        return
     ext = os.path.splitext(path)[1].lower()
     divider()
     print(f"File       : {path}")
-    print(f"Size       : {os.path.getsize(path)} bytes")
+    print(f"Size       : {size} bytes")
     print(f"Detected   : {name or 'Unknown (no matching signature)'}")
     print(f"Extension  : {ext or '(none)'}")
     if name and ext not in exts:
@@ -479,17 +491,29 @@ def extract_strings():
     out = input("Save output to file (empty = print to terminal): ").strip()
 
     pattern = re.compile(rb"[\x20-\x7e]{%d,}" % min_len)
-    fout = open(out, "w", encoding="utf-8") if out else None
+    if out and os.path.realpath(out) == os.path.realpath(path):
+        print("\033[31m[!] Output file cannot be the same as the input file!\033[0m")
+        return
+    fout = None
     count = 0
     try:
+        if out:
+            fout = open(out, "w", encoding="utf-8")
         with open(path, "rb") as f:
             carry = b""
-            pos = 0  # file offset of start of `data`
             carry_start = 0
+            file_pos = 0  # file offset of the next chunk
             while True:
                 chunk = f.read(4 * 1024 * 1024)
-                data = carry + chunk
-                data_start = carry_start
+                chunk_start = file_pos
+                if chunk:
+                    file_pos += len(chunk)
+                if carry:
+                    data = carry + chunk
+                    data_start = carry_start
+                else:
+                    data = chunk
+                    data_start = chunk_start
                 carry = b""
                 matches = list(pattern.finditer(data))
                 # a string touching the end of the buffer may continue in the next chunk
@@ -511,8 +535,10 @@ def extract_strings():
                     break
     except OSError as e:
         print(f"\033[31m[!] Error: {e}\033[0m")
+        return
     except KeyboardInterrupt:
         print("\n[!] Interrupted")
+        return
     finally:
         if fout:
             fout.close()
@@ -531,9 +557,13 @@ def hexdump():
     if length is None:
         return
     length = min(length, 65536)
-    with open(path, "rb") as f:
-        f.seek(start)
-        data = f.read(length)
+    try:
+        with open(path, "rb") as f:
+            f.seek(start)
+            data = f.read(length)
+    except OSError as e:
+        print(f"\033[31m[!] Cannot read file: {e}\033[0m")
+        return
     divider()
     for i in range(0, len(data), 16):
         row = data[i:i + 16]
@@ -570,6 +600,9 @@ def carve_files():
     if not path:
         return
     outdir = input("\nOutput directory (empty = carved): ").strip() or "carved"
+    if os.path.exists(outdir) and not os.path.isdir(outdir):
+        print("\033[31m[!] That path is a file, not a directory!\033[0m")
+        return
     os.makedirs(outdir, exist_ok=True)
 
     total = 0
@@ -754,7 +787,7 @@ def menu_memory():
         print(f"{back_no}. Go Back")
 
         choice = input("\n\033[32mUSER > \033[0m").strip()
-        if not choice.isdigit():
+        if not re.fullmatch(r"[0-9]+", choice):
             print("Not Valid!")
             continue
         n = int(choice)
@@ -784,8 +817,7 @@ def menu_memory():
             plugin = VOL_PLUGINS[n - 1][1]
 
         out = input("Save output to file (empty = print to terminal): ").strip()
-        run_tool([vol, "-f", dump, plugin] + extra, output_file=out or None)
-        if out:
+        if run_tool([vol, "-f", dump, plugin] + extra, output_file=out or None) and out:
             print(f"\033[32m[+] Saved to {out}\033[0m")
 
 
@@ -866,7 +898,7 @@ def make_report():
 def main_menu():
     while True:
         print("\n====================")
-        print("    MAIN MENU  ")
+        print("    MAIN MENU    ")
         print("====================")
         print("1. List File (In this directory)")
         print("2. Disk Forensic")
